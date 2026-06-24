@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="struk_penjualan" pageWidth="226" pageHeight="1000" columnWidth="206" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" isIgnorePagination="true" uuid="70b92e73-b3c7-4c49-8e31-8ab402c4de65">
+	<parameter name="idJual" class="java.lang.Integer"/>
+	<parameter name="noFaktur" class="java.lang.String"/>
+	<parameter name="tglTransaksi" class="java.lang.String"/>
+	<parameter name="kasir" class="java.lang.String"/>
+	<parameter name="customer" class="java.lang.String"/>
+	<parameter name="totalBayar" class="java.lang.Double"/>
+	<parameter name="uangBayar" class="java.lang.Double"/>
+	<parameter name="kembalian" class="java.lang.Double"/>
+	<queryString>
+		<![CDATA[SELECT d.*, b.nama_barang FROM tb_detail_penjualan d JOIN tb_barang b ON d.id_barang = b.id_barang WHERE d.id_jual = $P{idJual}]]>
+	</queryString>
+	<field name="nama_barang" class="java.lang.String"/>
+	<field name="jumlah_beli" class="java.lang.Integer"/>
+	<field name="harga_satuan" class="java.lang.Double"/>
+	<field name="subtotal" class="java.lang.Double"/>
+	<title>
+		<band height="60" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="206" height="20" uuid="e7b0a70f-f1bb-455b-bf78-fb8d20e7df6c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOKO BERKAH JAYA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="20" width="206" height="30" uuid="16d56d9a-4c28-444c-bc67-0c58e70a4de3"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<text><![CDATA[Jl. Contoh Alamat No. 123
+Telp: 0812-3456-7890]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="55" width="206" height="1" uuid="88e8f810-18e4-411f-8181-4b1050e64c3c"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="75" splitType="Stretch">
+			<textField>
+				<reportElement x="60" y="5" width="146" height="15" uuid="5af03df2-4217-494b-9706-e7e0e7a173bb"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{noFaktur}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="5" width="60" height="15" uuid="a7102e3b-fb5c-428d-93d3-1574d538eec7"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Faktur:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="20" width="60" height="15" uuid="192a0618-b2ef-4573-8b7a-cfb38fb3db3d"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Tanggal:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="60" y="20" width="146" height="15" uuid="559779db-10c7-4be7-a5ec-9043c7b7d7f7"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{tglTransaksi}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="35" width="60" height="15" uuid="48dbb48c-d652-41ba-ac28-1120286fc1bb"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Kasir:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="60" y="35" width="146" height="15" uuid="939f40e1-2292-42da-91c8-af08ad3b6643"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kasir}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="50" width="60" height="15" uuid="d93cd68e-2070-4f38-8ff3-e3c36a44bb0c"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Pelanggan:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="60" y="50" width="146" height="15" uuid="a4cb8e07-e89a-471f-a579-afbe403de1b2"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{customer}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="70" width="206" height="1" uuid="74a49db2-2df2-4258-9df8-01e4a1a3674d"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="206" height="15" uuid="b19c2409-9fc6-40f4-8a43-cb2088f6154b"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama_barang}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="15" width="40" height="15" uuid="2a3f5509-c12e-4ad3-a335-e63013d395a1"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jumlah_beli} + " x "]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0">
+				<reportElement x="40" y="15" width="60" height="15" uuid="1921c5eb-d9ec-4589-9a70-4375b4dc17aa"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{harga_satuan}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0">
+				<reportElement x="136" y="15" width="70" height="15" uuid="58f96e42-7aee-4edb-aa90-b977724eb481"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="100" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="5" width="206" height="1" uuid="e05de8bb-5936-41fb-995c-30b1bc8b4887"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="50" y="10" width="70" height="15" uuid="427909c2-5b9e-4e6f-be60-f1d2df0f03de"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total : Rp]]></text>
+			</staticText>
+			<textField pattern="#,##0">
+				<reportElement x="126" y="10" width="80" height="15" uuid="a659cc68-e5ff-4ab5-ab9f-72fba17a0b86"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{totalBayar}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="50" y="25" width="70" height="15" uuid="d9396db6-44c0-4f51-b88d-e0ec4e477e38"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Bayar : Rp]]></text>
+			</staticText>
+			<textField pattern="#,##0">
+				<reportElement x="126" y="25" width="80" height="15" uuid="2ceeb727-4a0b-4bd4-a035-71ee52834c0e"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{uangBayar}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="50" y="40" width="70" height="15" uuid="7ab5d1a8-c2b5-4f4c-8594-52d9a65fb0a0"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Kembali : Rp]]></text>
+			</staticText>
+			<textField pattern="#,##0">
+				<reportElement x="126" y="40" width="80" height="15" uuid="3d8e578c-cc0c-4573-9a11-b0e50f38b2eb"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kembalian}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="65" width="206" height="15" uuid="9398f804-b209-4089-a292-06e9389201f9"/>
+				<textElement textAlignment="Center">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[--- Terima Kasih ---]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="80" width="206" height="20" uuid="e04c0ab0-942f-410a-81a1-cfdb64a4d952"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Barang yang sudah dibeli
+tidak dapat dikembalikan]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

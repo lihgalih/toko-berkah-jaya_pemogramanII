@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane styleClass="splash-bg" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SplashController" prefWidth="600.0" prefHeight="400.0">
+   <children>
+      <VBox alignment="CENTER" spacing="10.0">
+         <children>
+            <Label style="-fx-font-size: 64;" text="??" />
+            <Label styleClass="splash-title" text="TOKO BERKAH JAYA" />
+            <Label style="-fx-text-fill: white; -fx-font-size: 16px;" text="Point of Sale System" />
+            <Region prefHeight="30.0" />
+            <ProgressBar fx:id="progressBar" prefWidth="300.0" progress="0.0" />
+            <Label fx:id="lblStatus" style="-fx-text-fill: white;" text="Memuat aplikasi..." />
+            <Label style="-fx-text-fill: white; -fx-font-size: 11px;" text="v1.0.0">
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </Label>
+         </children>
+      </VBox>
+   </children>
+</StackPane>
